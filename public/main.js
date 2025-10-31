@@ -17,6 +17,12 @@ function createTask(task) {
   let p = document.createElement('p');
   let check = document.createElement('input');
   check.type = 'checkbox';
+  check.value = task.id;
+  if (task.done) { 
+    check.checked = true;
+    p.style.textDecoration = 'line-through';
+  }
+  check.onchange = handleChange;
   p.textContent = task.description;
   card.append(p,check);
   return card;
@@ -24,8 +30,35 @@ function createTask(task) {
 
 function handleSubmit(e) {
   e.preventDefault();
-  //fetch(url, options);
+  const formData = { description: e.target.task.value }
+  const options = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(formData)
+  };
+  fetch(url, options)
+    .then(res => res.json())
+    .then(data => {
+      updateTasks();
+    });
   e.target.reset();
+}
+
+function handleChange(e) {
+  const id = e.target.value;
+  const formData = { done: e.target.checked ? true : false };
+  const options = {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(formData)
+  };
+  console.log(options);
+  
+  fetch(url + `/${id}`, options)
+    .then(res => res.json())
+    .then(data => {
+      updateTasks();
+    });
 }
 
 updateTasks();
