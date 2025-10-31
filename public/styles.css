@@ -1,0 +1,27 @@
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  box-shadow: 3px 3px 3px gray;
+  padding: 5px;
+  width: 300px;
+  justify-content: space-between;
+  border: 1px solid black;
+}
+
+.task p {
+  margin: 10px;
+}
