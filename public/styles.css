@@ -19,7 +19,26 @@ body {
   padding: 5px;
   width: 300px;
   justify-content: space-between;
+}
+
+form, .task {
   border: 1px solid black;
+}
+
+form {
+  padding: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+form button {
+  font-size: 1.5em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
 }
 
 .task p {

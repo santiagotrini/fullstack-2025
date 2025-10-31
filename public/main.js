@@ -22,4 +22,10 @@ function createTask(task) {
   return card;
 }
 
+function handleSubmit(e) {
+  e.preventDefault();
+  //fetch(url, options);
+  e.target.reset();
+}
+
 updateTasks();
