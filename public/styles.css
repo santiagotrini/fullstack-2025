@@ -7,6 +7,17 @@ body {
   font-family: sans-serif;
 }
 
+.task button {
+  margin-left: 5px;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.task div { display: flex; }
+
 .container {
   display: flex;
   flex-direction: column;
@@ -15,6 +26,7 @@ body {
 
 .task {
   display: flex;
+  align-items: center;
   box-shadow: 3px 3px 3px gray;
   padding: 5px;
   width: 300px;

@@ -34,11 +34,11 @@ app.get('/api/tasks', (req, res) => {
 });
 
 app.put('/api/tasks/:id', (req, res) => {
-  const { done } = req.body;
+  const { description, done } = req.body;
   const id = req.params.id;
-  console.log([done, id]);
-  const queryString = 'UPDATE tasks SET done = ? WHERE id = ?';
-  conn.query(queryString, [done, id], (err, rs) => {
+  console.log([description, done, id]);
+  const queryString = 'UPDATE tasks SET description = COALESCE(?, description), done = COALESCE(?, done) WHERE id = ?';
+  conn.query(queryString, [description, done, id], (err, rs) => {
     res.status(200).json({ msg: 'Task updated!' });
   });
 });
